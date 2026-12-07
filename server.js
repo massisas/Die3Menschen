@@ -73,5 +73,5 @@ app.post('/api/anfragen', (req, res) => {
 // 3. Startet der Server
 const PORT = 3000;
 app.listen(PORT, () => {
-  console.log(`Server läuft auf http://localhost:${PORT}/home.html`);
+  console.log(`Server läuft auf http://localhost:${PORT}/index.html`); // :^)
 });
