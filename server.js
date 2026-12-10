@@ -4,21 +4,7 @@ const Database = require('better-sqlite3');
 const app = express();
 const db = new Database('tierheim.db', { readonly: false }); // Future-proofing~
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS anfragen (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    tierart TEXT, tiername TEXT, erwartungen TEXT,
-    vorname TEXT NOT NULL, nachname TEXT NOT NULL, altersgruppe TEXT NOT NULL,
-    telefon TEXT NOT NULL, email TEXT NOT NULL,
-    bundesland TEXT NOT NULL, adresse TEXT, plz TEXT, ort TEXT, beruf TEXT,
-    umgebung TEXT NOT NULL, wohnen TEXT NOT NULL, vermieter TEXT,
-    garten TEXT, personen INTEGER NOT NULL, kinder INTEGER NOT NULL,
-    alterkinder TEXT, vorbesitz TEXT,
-    unterbringung TEXT NOT NULL, alleine TEXT NOT NULL,
-    haustiere TEXT NOT NULL, kastriert TEXT NOT NULL, urlaub TEXT,
-    erstellt_am TEXT DEFAULT CURRENT_TIMESTAMP
-  )
-`);
+
 const PFLICHT = ['vorname','nachname','altersgruppe','telefon','email','bundesland',
   'umgebung','wohnen','unterbringung','alleine','haustiere','kastriert'];
 const OPTIONAL = ['tierart','tiername','erwartungen','adresse','plz','ort','beruf',
@@ -33,7 +19,7 @@ const insertAnfrage = db.prepare(
 
 
 // 1. Public folder is public
-// Requets are routed into here first & only then go via the API
+// Requests are routed into here first & only then go via the API
 app.use(express.static('public'));
 app.use(express.json());
 
@@ -71,7 +57,15 @@ app.post('/api/anfragen', (req, res) => {
 
 
 // 3. Startet der Server
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server läuft auf http://localhost:${PORT}/index.html`); // :^)
+
+// One server for the page & one for the services
+
+const PORT_PAGE = 3000;
+app.listen(PORT_PAGE, () => {
+  console.log(`Server läuft auf http://localhost:${PORT_PAGE}/index.html`);
+});
+
+const PORT_SERVICES = 1337;
+app.listen(PORT_SERVICES, () => {
+  console.log(`Services-Server läuft auf Port 1337.`);
 });
