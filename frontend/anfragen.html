@@ -224,6 +224,7 @@
         </footer>
     </div>
     <script>
+        const API = 'http://localhost:1337';
         const form = document.getElementById('anfrage-form');
         const status = document.getElementById('status');
 
@@ -235,7 +236,7 @@
 
             status.textContent = 'Wird gesendet …';
             try {
-                const res = await fetch('/api/anfragen', {
+                const res = await fetch(API + '/api/anfragen', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(daten)

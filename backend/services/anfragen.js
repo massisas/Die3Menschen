@@ -1,9 +1,8 @@
-const express = require('express');
-const Database = require('better-sqlite3');
+const router = require('express').Router();
+const db = require('../db');
 
-const app = express();
-const db = new Database('tierheim.db', { readonly: false }); // Future-proofing~
-
+// TODO: Implement the Classic Five (Add / Edit / Delete / Show One / Show All) for ANFRAGEN tables
+    // Split ANFRAGEN into Anfrage / Adresse (pers. info)
 
 const PFLICHT = ['vorname','nachname','altersgruppe','telefon','email','bundesland',
   'umgebung','wohnen','unterbringung','alleine','haustiere','kastriert'];
@@ -17,25 +16,7 @@ const insertAnfrage = db.prepare(
    VALUES (${SPALTEN.map(s => '@' + s).join(',')})`
 );
 
-
-// 1. Public folder is public
-// Requests are routed into here first & only then go via the API
-app.use(express.static('public'));
-app.use(express.json());
-
-// 2. API returns events as json
-app.get('/api/events', (req, res) => {
-  const events = db.prepare(`
-    SELECT id, title, event_date, start_time, end_time, description
-    FROM events
-    WHERE event_date >= date('now')
-    ORDER BY event_date, start_time
-  `).all();
-
-  res.json(events);
-});
-
-app.post('/api/anfragen', (req, res) => {
+servicesApp.post('/', (req, res) => { // route is just / bc we're already here
   const b = req.body ?? {};
   const s = v => (typeof v === 'string' ? v.trim().slice(0, 2000) : '');
 
@@ -55,17 +36,4 @@ app.post('/api/anfragen', (req, res) => {
   res.status(201).json({ ok: true });
 });
 
-
-// 3. Startet der Server
-
-// One server for the page & one for the services
-
-const PORT_PAGE = 3000;
-app.listen(PORT_PAGE, () => {
-  console.log(`Server läuft auf http://localhost:${PORT_PAGE}/index.html`);
-});
-
-const PORT_SERVICES = 1337;
-app.listen(PORT_SERVICES, () => {
-  console.log(`Services-Server läuft auf Port 1337.`);
-});
+module.exports = router;

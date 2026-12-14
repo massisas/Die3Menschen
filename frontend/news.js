@@ -1,4 +1,7 @@
+const API = 'http://localhost:1337'; // sets an API "variable"
 const box = document.getElementById('events');
+
+// TODO: Nothing, I think this stays as-is
 
 function formatEvent(e) { // e, lol
   // 'T00:00:00' makes it parse as local time
@@ -44,7 +47,7 @@ function formatEvent(e) { // e, lol
   return article;
 }
 
-fetch('/api/events')
+fetch(API + '/api/events') // builds a full path from API + this snippet // ensures we get to the services & don't kack ab in the page
   .then(res => {                    // Wenn abgekackt
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
