@@ -13,7 +13,11 @@ pageApp.listen(3000, () => console.log('Server läuft auf Port 3000: http://loca
 
 // servicesApp setup
 
-servicesApp.use(cors({ origin: 'http://localhost:3000' })); // sets up CORS to allow for 1337 info (services) to get to 3000 (page)
+servicesApp.use(cors({
+  origin: 'http://localhost:3000', 
+ // sets up CORS to allow for 1337 info (services) to get to 3000 (page)
+  methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 
 servicesApp.use(express.json());
 servicesApp.use('/api/events', require('./services/events'));
