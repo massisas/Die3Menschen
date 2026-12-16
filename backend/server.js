@@ -22,6 +22,6 @@ servicesApp.use(cors({
 servicesApp.use(express.json());
 servicesApp.use('/api/events', require('./services/events'));
 servicesApp.use('/api/anfragen', require('./services/anfragen'));
-servicesApp.use('/api/tiere', require('./services/tiere')); // currently empty framework
+// servicesApp.use('/api/tiere', require('./services/tiere')); // currently empty framework
 
 servicesApp.listen(1337, () => console.log('Services-Server läuft auf Port 1337.'));
